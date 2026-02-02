@@ -1,0 +1,15 @@
+<div  class="w-full sm:w-auto  cursor-pointer active:scale-[99%] transition-all duration-200 group">
+<div [routerLink]="['/product-details',product._id ,product.slug]">
+   <img class="lg:w-full contain-content object-center sm:w-auto" [src]="product.imageCover" alt="">
+<span class="text-green-500 text-sm">{{product.category.name}}</span>
+<h2 class="mb-2 capitalize text-lg truncate " [title]="product.title">{{product.title}}</h2>
+
+ <div class="flex justify-between items-center gap-1.5">
+    <span>{{product.price}}EGP</span>
+    <span><i class="fa fa-star text-yellow-400"></i><span class="text-gray-500">{{product.ratingsAverage}}</span></span>
+ </div>
+</div>
+<button 
+(click)="addProductToCart(product._id)"
+class="bg-green-600 w-full  rounded py-2 text-white opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-200 cursor-pointer">Add to cart</button>
+</div>

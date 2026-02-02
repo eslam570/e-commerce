@@ -1,0 +1,89 @@
+<h2  class="text-3xl text-green-500 mt-5">Register Page</h2>
+
+
+<form (ngSubmit)="handlesubmit()" [formGroup]="registerForm" class=" mx-auto">
+  <div class="relative z-0 w-full mb-5 group my-6">
+      <input [class.!border-b-red-500]="nameController?.touched && nameController?.errors" formControlName="name" type="text" name="floating_name" id="floating_name" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500 peer" placeholder=" " />
+      <label [class.text-red-500]="nameController?.touched && nameController?.errors" for="floating_name" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Name</label>
+  </div>
+
+
+    <div class="">
+     @if (nameController?.touched && nameController?.errors) {
+     @if (nameController?.getError("required")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">name is required</p>
+     }
+     @if (nameController?.getError("minlength")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">name must at least 3 character</p>
+     }
+     }
+    </div>
+  
+  <div class="relative z-0 w-full mb-5 group my-6">
+      <input [class.!border-b-red-500]="emailController?.touched && emailController?.errors" formControlName="email" type="email" name="floating_email" id="floating_email" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500  peer" placeholder=" " />
+      <label [class.text-red-500]="emailController?.touched && emailController?.errors" for="floating_email" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email</label>
+  </div>
+    <div class="">
+     @if (emailController?.touched && emailController?.errors) {
+     @if (emailController?.getError("required")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">email is required</p>
+     }
+     @if (emailController?.getError("email")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">"Please enter an email address."</p>
+     }
+     }
+    </div>
+  
+  <div class="relative z-0 w-full mb-5 group my-4">
+      <input [class.!border-b-red-500]="passwordController?.touched && passwordController?.errors" formControlName="password" type="password" name="floating_password" id="floating_password" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500 peer" placeholder=" " />
+      <label [class.text-red-500]="passwordController?.touched && passwordController?.errors" for="floating_password" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+  </div>
+     <div class="">
+     @if (passwordController?.touched && passwordController?.errors) {
+     @if (passwordController?.getError("required")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">password is required</p>
+     }
+     @if (passwordController?.getError("pattern")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">pleas start with uppercase and at least 8 character</p>
+     }
+     }
+    </div>
+  
+  <div class="relative z-0 w-full mb-5 group my-4">
+      <input [class.!border-b-red-500]="rePasswordController?.touched && rePasswordController?.errors" formControlName="rePassword" type="password" name="floating_rePassword" id="floating_rePassword" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500 peer" placeholder=" " />
+      <label [class.text-red-500]="rePasswordController?.touched && rePasswordController?.errors" for="floating_rePassword" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">RePassword</label>
+  </div>
+     
+  <div class="">
+     @if (rePasswordController?.touched && (rePasswordController?.errors) || (registerForm.getError("noMatching"))) {
+    
+     @if ((registerForm.getError("noMatching"))) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">No Match</p>
+     }
+     }
+    </div>
+  
+  <div class="relative z-0 w-full mb-5 group my-4">
+      <input [class.!border-b-red-500]="phoneController?.touched && phoneController?.errors" formControlName="phone" type="tel" name="floating_phone" id="floating_phone" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500 peer" placeholder=" " />
+      <label [class.text-red-500]="phoneController?.touched && phoneController?.errors" for="floating_phone" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone</label>
+  </div>
+    <div class="">
+     @if (phoneController?.touched && phoneController?.errors) {
+     @if (phoneController?.getError("required")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">phone is required</p>
+     }
+     @if (phoneController?.getError("pattern")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">pleas enter your egyptian phone</p>
+     }
+     }
+    </div>
+  
+
+  <button [disabled]="isLoading" type="submit" class="text-white cursor-pointer disabled:opacity-50 disabled:cursor-default active:scale-[99%] bg-green-700 box-border border border-transparent hover:bg-green-500-strong focus:ring-4 focus:ring-greebg-green-500-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+    @if (isLoading) {
+      loading...
+    }@else {
+      submit
+    }
+  </button>
+</form>

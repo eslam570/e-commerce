@@ -1,0 +1,53 @@
+<h2  class="text-3xl text-green-500 mt-5">login Page</h2>
+
+
+<form (ngSubmit)="handlesubmit()" [formGroup]="loginForm" class=" mx-auto">
+ 
+
+
+   
+  
+  <div class="relative z-0 w-full mb-5 group my-6">
+      <input [class.!border-b-red-500]="emailController?.touched && emailController?.errors" formControlName="email" type="email" name="floating_email" id="floating_email" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500  peer" placeholder=" " />
+      <label [class.text-red-500]="emailController?.touched && emailController?.errors" for="floating_email" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email</label>
+  </div>
+    <div class="">
+     @if (emailController?.touched && emailController?.errors) {
+     @if (emailController?.getError("required")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">email is required</p>
+     }
+     @if (emailController?.getError("email")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">"Please enter an email address."</p>
+     }
+     }
+    </div>
+  
+  <div class="relative z-0 w-full mb-5 group my-4">
+      <input [class.!border-b-red-500]="passwordController?.touched && passwordController?.errors" formControlName="password" type="password" name="floating_password" id="floating_password" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-500 peer" placeholder=" " />
+      <label [class.text-red-500]="passwordController?.touched && passwordController?.errors" for="floating_password" class="absolute text-sm text-body duration-300 transform -translate-y-7 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-greeborder-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-8 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+  </div>
+     <div class="">
+     @if (passwordController?.touched && passwordController?.errors) {
+     @if (passwordController?.getError("required")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">password is required</p>
+     }
+     @if (passwordController?.getError("pattern")) {
+      <p class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft">pleas start with uppercase and at least 8 character</p>
+     }
+     }
+    </div>
+  
+ 
+  
+ 
+
+  <button [disabled]="isLoading" type="submit" class="text-white cursor-pointer disabled:opacity-50 disabled:cursor-default active:scale-[99%] bg-green-700 box-border border border-transparent hover:bg-green-500-strong focus:ring-4 focus:ring-greebg-green-500-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+    @if (isLoading) {
+      loading...
+    }@else {
+      submit
+    }
+  </button>
+    <button (click)="forgetPassword()" class=" mb-2 float-right text-green-500 cursor-pointer ">Forget Password?</button>
+
+</form>
